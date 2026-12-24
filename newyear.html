@@ -112,21 +112,48 @@ h2{font:normal 29px/1.12 Georgia,serif;margin:12px 0}.desc{font-size:14px;line-h
 <script>
 // Добавьте реальные ссылки в url после подготовки файлов.
 const gifts=[
-{title:"Финансовый планер 2027",desc:"Удобный шаблон для планирования бюджета, накоплений и финансовых целей на год.",url:""},
-{title:"Калькулятор капитала",desc:"Инструмент для моделирования роста накоплений при разных сценариях.",url:""},
-{title:"Каталог инвестиционных лотов",desc:"Подборка актуальных предложений Альтерзайма. Будет добавлена после проверки данных.",url:""},
-{title:"25 финансовых лайфхаков",desc:"Практические идеи для организации личных финансов.",url:""},
-{title:"Финансовая перезагрузка",desc:"Чек-лист для личного финансового аудита и постановки целей.",url:""},
-{title:"Особый подарок",desc:"Сюрприз от команды Альтерзайма. Содержание будет объявлено после согласования.",url:""}
+  {
+    "title": "Каталог инвестиционных лотов",
+    "desc": "Три избранных инвестиционных предложения Альтерзайма с фотографиями, условиями и контактами. Каталог можно скачать в PDF.",
+    "url": "investment-catalog.html",
+    "web": true
+  },
+  {
+    "title": "25 финансовых лайфхаков",
+    "desc": "25 практических финансовых привычек, задания, чек-лист прогресса и три мини-калькулятора. Гид можно скачать в PDF.",
+    "url": "financial-hacks.html",
+    "web": true
+  },
+  {
+    "title": "Чек-лист проверки недвижимости",
+    "desc": "25 практических проверок недвижимости, статусы, полезные сервисы и печатная версия PDF.",
+    "url": "property-checklist.html",
+    "web": true
+  },
+  {
+    "title": "Тест «Какой вы инвестор?»",
+    "desc": "Узнайте больше о своих финансовых целях и отношении к риску.",
+    "url": ""
+  },
+  {
+    "title": "Гид по инвестициям в землю",
+    "desc": "Основные шаги при изучении и выборе земельного участка.",
+    "url": ""
+  },
+  {
+    "title": "Финансовый планер 2027",
+    "desc": "Удобный шаблон для планирования бюджета, накоплений и финансовых целей на год.",
+    "url": ""
+  }
 ];
 const grid=document.querySelector('#gifts'),dialog=document.querySelector('#giftDialog'),counter=document.querySelector('#counter'),download=document.querySelector('#download');
-let opened=new Set();try{const saved=JSON.parse(localStorage.getItem('alterzaym-gifts-2027')||'[]');if(Array.isArray(saved))opened=new Set(saved.filter(i=>Number.isInteger(i)&&i>=0&&i<gifts.length))}catch(e){}
+let opened=new Set();try{const saved=JSON.parse(localStorage.getItem('alterzaym-gifts-2027-final')||'[]');if(Array.isArray(saved))opened=new Set(saved.filter(i=>Number.isInteger(i)&&i>=0&&i<gifts.length))}catch(e){}
 function update(){document.querySelector('#celebration').hidden=opened.size!==gifts.length;counter.textContent='Открыто '+opened.size+' из '+gifts.length;document.querySelector('.track span').style.width=(opened.size/gifts.length*100)+'%';document.querySelector('.track').setAttribute('aria-valuenow',opened.size)}
-function show(i){const g=gifts[i];document.querySelector('#giftNumber').textContent=String(i+1).padStart(2,'0');document.querySelector('#giftTitle').textContent=g.title;document.querySelector('#giftDesc').textContent=g.desc;document.querySelector('#demoNote').hidden=!!g.url;if(g.url){download.href=g.url;download.setAttribute('download','');download.removeAttribute('aria-disabled');download.textContent='Получить подарок'}else{download.removeAttribute('href');download.removeAttribute('download');download.setAttribute('aria-disabled','true');download.textContent='Материал готовится'}if(!dialog.open)dialog.showModal()}
+function show(i){const g=gifts[i];document.querySelector('#giftNumber').textContent=String(i+1).padStart(2,'0');document.querySelector('#giftTitle').textContent=g.title;document.querySelector('#giftDesc').textContent=g.desc;document.querySelector('#demoNote').hidden=!!g.url;if(g.url){download.href=g.url;if(g.web){download.removeAttribute('download');download.textContent=i===0?'Открыть каталог':i===2?'Открыть чек-лист':'Открыть гид'}else{download.setAttribute('download','');download.textContent='Получить подарок'}download.removeAttribute('aria-disabled')}else{download.removeAttribute('href');download.removeAttribute('download');download.setAttribute('aria-disabled','true');download.textContent='Материал готовится'}if(!dialog.open)dialog.showModal()}
 let timer;let pendingCelebration=false;
 function finale(){const layer=document.createElement('div');layer.className='confetti';layer.setAttribute('aria-hidden','true');for(let j=0;j<90;j++){const c=document.createElement('span');c.style.left=Math.random()*100+'%';c.style.background=['#f5d490','#b82d4a','#f7eee2','#42664b'][j%4];c.style.setProperty('--duration',(2.4+Math.random()*1.8)+'s');c.style.setProperty('--delay',(Math.random()*.7)+'s');c.style.setProperty('--drift',(Math.random()*160-80)+'px');layer.append(c)}document.body.append(layer);setTimeout(()=>layer.remove(),5300)}
 dialog.addEventListener('close',()=>{if(pendingCelebration){pendingCelebration=false;finale()}});
-gifts.forEach((g,i)=>{const b=document.createElement('button');b.className='gift'+(opened.has(i)?' open':'');b.dataset.i=i;b.setAttribute('aria-label',(opened.has(i)?'Повторно открыть':'Открыть')+' подарок № '+(i+1));b.innerHTML='<span class="innerglow"></span><span class="gift-art" aria-hidden="true"></span><span class="gift-lid" aria-hidden="true"></span><span class="tag">'+(opened.has(i)?'✓':i+1)+'</span>';b.addEventListener('click',()=>{clearTimeout(timer);const fresh=!opened.has(i);opened.add(i);b.classList.add('open');b.querySelector('.tag').textContent='✓';b.setAttribute('aria-label','Повторно открыть подарок № '+(i+1));try{localStorage.setItem('alterzaym-gifts-2027',JSON.stringify([...opened]))}catch(e){}update();if(fresh){b.classList.add('flash');setTimeout(()=>b.classList.remove('flash'),750);if(opened.size===gifts.length)pendingCelebration=true;for(let j=0;j<35;j++){const s=document.createElement('span');s.className='spark';const a=j*Math.PI/17.5,r=35+Math.random()*95;s.style.setProperty('--x',Math.cos(a)*r+'px');s.style.setProperty('--y',Math.sin(a)*r-35+'px');b.append(s);setTimeout(()=>s.remove(),1000)}}timer=setTimeout(()=>show(i),fresh?620:0)});grid.append(b)});
+gifts.forEach((g,i)=>{const b=document.createElement('button');b.className='gift'+(opened.has(i)?' open':'');b.dataset.i=i;b.setAttribute('aria-label',(opened.has(i)?'Повторно открыть':'Открыть')+' подарок № '+(i+1));b.innerHTML='<span class="innerglow"></span><span class="gift-art" aria-hidden="true"></span><span class="gift-lid" aria-hidden="true"></span><span class="tag">'+(opened.has(i)?'✓':i+1)+'</span>';b.addEventListener('click',()=>{clearTimeout(timer);const fresh=!opened.has(i);opened.add(i);b.classList.add('open');b.querySelector('.tag').textContent='✓';b.setAttribute('aria-label','Повторно открыть подарок № '+(i+1));try{localStorage.setItem('alterzaym-gifts-2027-final',JSON.stringify([...opened]))}catch(e){}update();if(fresh){b.classList.add('flash');setTimeout(()=>b.classList.remove('flash'),750);if(opened.size===gifts.length)pendingCelebration=true;for(let j=0;j<35;j++){const s=document.createElement('span');s.className='spark';const a=j*Math.PI/17.5,r=35+Math.random()*95;s.style.setProperty('--x',Math.cos(a)*r+'px');s.style.setProperty('--y',Math.sin(a)*r-35+'px');b.append(s);setTimeout(()=>s.remove(),1000)}}timer=setTimeout(()=>show(i),fresh?620:0)});grid.append(b)});
 dialog.querySelector('.close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
 for(let i=0;i<34;i++){const f=document.createElement('span');f.className='flake';f.style.left=(i*37.77%100)+'%';f.style.width=f.style.height=(1+i%3)+'px';f.style.setProperty('--time',(10+i%9)+'s');f.style.setProperty('--delay',(-i*.47)+'s');f.style.setProperty('--drift',(-35+i%7*12)+'px');document.querySelector('.snow').append(f)}
 update();

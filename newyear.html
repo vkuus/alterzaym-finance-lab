@@ -144,14 +144,15 @@ const gifts=[
   },
   {
     "title": "Финансовый планер 2027",
-    "desc": "Удобный шаблон для планирования бюджета, накоплений и финансовых целей на год.",
-    "url": ""
+    "desc": "Планируйте финансовые цели и бюджет на каждый месяц, отслеживайте накопления и итоги года. Интерактивный планер и PDF для печати.",
+    "url": "financial-planner-2027.html",
+    "web": true
   }
 ];
 const grid=document.querySelector('#gifts'),dialog=document.querySelector('#giftDialog'),counter=document.querySelector('#counter'),download=document.querySelector('#download');
 let opened=new Set();try{const saved=JSON.parse(localStorage.getItem('alterzaym-gifts-2027-final')||'[]');if(Array.isArray(saved))opened=new Set(saved.filter(i=>Number.isInteger(i)&&i>=0&&i<gifts.length))}catch(e){}
 function update(){document.querySelector('#celebration').hidden=opened.size!==gifts.length;counter.textContent='Открыто '+opened.size+' из '+gifts.length;document.querySelector('.track span').style.width=(opened.size/gifts.length*100)+'%';document.querySelector('.track').setAttribute('aria-valuenow',opened.size)}
-function show(i){const g=gifts[i];document.querySelector('#giftNumber').textContent=String(i+1).padStart(2,'0');document.querySelector('#giftTitle').textContent=g.title;document.querySelector('#giftDesc').textContent=g.desc;document.querySelector('#demoNote').hidden=!!g.url;if(g.url){download.href=g.url;if(g.web){download.removeAttribute('download');download.textContent=i===0?'Открыть каталог':i===2?'Открыть чек-лист':i===3?'Пройти тест':'Открыть гид'}else{download.setAttribute('download','');download.textContent='Получить подарок'}download.removeAttribute('aria-disabled')}else{download.removeAttribute('href');download.removeAttribute('download');download.setAttribute('aria-disabled','true');download.textContent='Материал готовится'}if(!dialog.open)dialog.showModal()}
+function show(i){const g=gifts[i];document.querySelector('#giftNumber').textContent=String(i+1).padStart(2,'0');document.querySelector('#giftTitle').textContent=g.title;document.querySelector('#giftDesc').textContent=g.desc;document.querySelector('#demoNote').hidden=!!g.url;if(g.url){download.href=g.url;if(g.web){download.removeAttribute('download');download.textContent=i===0?'Открыть каталог':i===2?'Открыть чек-лист':i===3?'Пройти тест':i===5?'Открыть планер':'Открыть гид'}else{download.setAttribute('download','');download.textContent='Получить подарок'}download.removeAttribute('aria-disabled')}else{download.removeAttribute('href');download.removeAttribute('download');download.setAttribute('aria-disabled','true');download.textContent='Материал готовится'}if(!dialog.open)dialog.showModal()}
 let timer;let pendingCelebration=false;
 function finale(){const layer=document.createElement('div');layer.className='confetti';layer.setAttribute('aria-hidden','true');for(let j=0;j<90;j++){const c=document.createElement('span');c.style.left=Math.random()*100+'%';c.style.background=['#f5d490','#b82d4a','#f7eee2','#42664b'][j%4];c.style.setProperty('--duration',(2.4+Math.random()*1.8)+'s');c.style.setProperty('--delay',(Math.random()*.7)+'s');c.style.setProperty('--drift',(Math.random()*160-80)+'px');layer.append(c)}document.body.append(layer);setTimeout(()=>layer.remove(),5300)}
 dialog.addEventListener('close',()=>{if(pendingCelebration){pendingCelebration=false;finale()}});
